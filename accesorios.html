@@ -356,10 +356,15 @@ footer{background:var(--navy-deep);padding:38px 52px;display:flex;align-items:ce
 }
 
 
-.acc-gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.acc-gal img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
-.acc-gal img:first-child{grid-column:1/-1}
-@media(max-width:900px){.acc-gal{grid-template-columns:1fr 1fr}.acc-gal img:first-child{grid-column:1/-1}}
+.acc-car{position:relative;padding:0;min-height:0;aspect-ratio:1;display:block;background:#fff;overflow:hidden}
+.acc-car img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;opacity:0;transition:opacity .4s ease}
+.acc-car img.on{opacity:1}
+.acc-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--mist);background:rgba(255,255,255,.92);color:var(--navy);font-size:22px;line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.acc-nav:hover{border-color:var(--blue);color:var(--blue)}
+.acc-prev{left:12px}.acc-next{right:12px}
+.acc-dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.acc-dots button{width:10px;height:10px;border-radius:50%;border:none;background:var(--mist);cursor:pointer;padding:0}
+.acc-dots button.on{background:var(--blue)}
 </style>
 </head>
 <body><nav>
@@ -439,11 +444,14 @@ footer{background:var(--navy-deep);padding:38px 52px;display:flex;align-items:ce
 <div class="dw">
   <div id="soporte" class="det">
     <div>
-      <div class="dpbox acc-gal">
-        <img src="accesorios/soporte-1.jpg" alt="Soporte para teléfono Vitalice">
-        <img src="accesorios/soporte-2.jpg" alt="Soporte para teléfono Vitalice">
-        <img src="accesorios/soporte-3.jpg" alt="Soporte para teléfono Vitalice">
-      </div>
+      <div class="dpbox acc-car">
+          <img src="accesorios/soporte-1.jpg" alt="Soporte para teléfono Vitalice" class="on">
+          <img src="accesorios/soporte-2.jpg" alt="Soporte para teléfono Vitalice">
+          <img src="accesorios/soporte-3.jpg" alt="Soporte para teléfono Vitalice">
+          <button class="acc-nav acc-prev" aria-label="Anterior">‹</button>
+          <button class="acc-nav acc-next" aria-label="Siguiente">›</button>
+          <div class="acc-dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
+        </div>
     </div>
     <div>
       <div class="dlbl">Accesorios · 01</div>
@@ -470,6 +478,22 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(el){e.preventDefault();window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-76,behavior:'smooth'});}
   });
 });
+</script>
+<script>
+(function(){
+  var car=document.querySelector('.acc-car');
+  var imgs=car.querySelectorAll('img');
+  var dots=car.querySelectorAll('.acc-dots button');
+  var i=0;
+  function show(n){
+    i=(n+imgs.length)%imgs.length;
+    imgs.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    dots.forEach(function(el,k){el.classList.toggle('on',k===i)});
+  }
+  car.querySelector('.acc-prev').addEventListener('click',function(){show(i-1)});
+  car.querySelector('.acc-next').addEventListener('click',function(){show(i+1)});
+  dots.forEach(function(el,k){el.addEventListener('click',function(){show(k)})});
+})();
 </script>
 </body>
 </html>
