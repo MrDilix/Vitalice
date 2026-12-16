@@ -52,10 +52,12 @@ nav{position:fixed;inset:0 0 auto;z-index:999;display:flex;align-items:center;ju
 .dd-c .dp{font-size:10px;font-weight:600;color:var(--blue)}
 
 /* HEADER */
-.header{padding:120px 52px 100px;background:#fff;text-align:center;position:relative}
-.header h1{font-size:clamp(36px,6vw,64px);font-weight:300;color:var(--navy-deep);letter-spacing:-.01em;margin-bottom:8px}
-.header h1 span{font-weight:800;color:var(--blue)}
-.header p{font-size:13px;color:var(--gray);max-width:400px;margin:0 auto;position:relative;font-weight:300}
+.ph{background:var(--navy-deep);display:block;min-height:0;overflow:hidden;margin-top:52px;padding:72px 52px 60px;text-align:center;position:relative}
+.ph::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:480px;height:480px;background:radial-gradient(circle,rgba(135,206,235,.1) 0%,transparent 70%);pointer-events:none}
+.ph-eye{font-size:9px;font-weight:500;letter-spacing:.44em;text-transform:uppercase;color:var(--ice);margin-bottom:13px;position:relative}
+.ph-h1{font-size:clamp(32px,5vw,56px);font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1;margin-bottom:13px;position:relative}
+.ph-h1 .a{color:var(--ice)}
+.ph-sub{font-size:13px;font-weight:300;color:rgba(135,206,235,.5);max-width:340px;margin:0 auto;line-height:1.9;position:relative}
 
 /* GALLERY */
 .gallery-section{max-width:1200px;margin:0 auto;padding:0 52px 100px}
@@ -125,7 +127,7 @@ nav{position:fixed;inset:0 0 auto;z-index:999;display:flex;align-items:center;ju
 }
 
 @media(max-width:768px){
-  .header{padding:80px 24px 60px}
+  .ph{padding:56px 24px 44px}
   nav{padding:12px 20px}
   .nr>li>a{padding:6px 10px}
   .gallery-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
@@ -137,7 +139,7 @@ nav{position:fixed;inset:0 0 auto;z-index:999;display:flex;align-items:center;ju
   nav{padding:12px 16px}
   .nl{font-size:14px}
   .nr>li>a{padding:6px 10px;font-size:9px}
-  .header{padding:60px 16px 40px}
+  .ph{padding:56px 16px 44px}
   .gallery-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .gallery-section{padding:0 16px 40px}
   .size-grid{grid-template-columns:repeat(2,1fr)}
@@ -224,10 +226,11 @@ nav{position:fixed;inset:0 0 auto;z-index:999;display:flex;align-items:center;ju
   </ul>
 </nav>
 
-<header class="header">
-  <h1><span>Merch</span> Vitalice</h1>
-  <p>Colección exclusiva de merchandising premium</p>
-</header>
+<div class="ph">
+  <div class="ph-eye">Vitalice · Merch</div>
+  <h1 class="ph-h1">Merch <span class="a">Vitalice</span></h1>
+  <p class="ph-sub">Colección exclusiva de merchandising premium</p>
+</div>
 
 <section class="gallery-section">
   <div class="gallery-grid" id="gallery">
