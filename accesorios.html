@@ -362,9 +362,10 @@ footer{background:var(--navy-deep);padding:38px 52px;display:flex;align-items:ce
 .acc-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid var(--mist);background:rgba(255,255,255,.92);color:var(--navy);font-size:22px;line-height:1;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
 .acc-nav:hover{border-color:var(--blue);color:var(--blue)}
 .acc-prev{left:12px}.acc-next{right:12px}
-.acc-dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
-.acc-dots button{width:10px;height:10px;border-radius:50%;border:none;background:var(--mist);cursor:pointer;padding:0}
-.acc-dots button.on{background:var(--blue)}
+.acc-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;z-index:2}
+.acc-dots button{width:6px;height:6px;border-radius:999px;border:none;background:rgba(15,39,68,.22);cursor:pointer;padding:0;transition:width .35s ease,background .35s ease,transform .2s ease}
+.acc-dots button:hover{background:rgba(15,39,68,.45);transform:scale(1.2)}
+.acc-dots button.on{width:18px;background:var(--blue)}
 .acc-car.one .acc-nav,.acc-car.one .acc-dots{display:none}
 .acc-ph{display:block;min-height:0;padding:72px 52px 60px;text-align:center}
 @media(max-width:768px){.acc-ph{padding:56px 16px 44px}}
