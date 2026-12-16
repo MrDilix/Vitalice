@@ -402,6 +402,19 @@ footer{background:var(--navy-deep);padding:38px 52px;display:flex;align-items:ce
 .det .cta{display:flex;flex-direction:column;gap:6px;margin-top:10px}
 .det .cta a{font-size:9px;padding:9px;text-align:center;letter-spacing:.08em;text-transform:uppercase}
 .det .cta .ar{display:none}
+/* Exact Merch card system */
+.dw{max-width:1200px;margin:0 auto;padding:56px 52px 100px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px}
+.product-card{background:#fff;border:1px solid rgba(30,107,158,.08);border-radius:4px;overflow:hidden;cursor:default;transition:all .25s ease;display:flex;flex-direction:column}
+.product-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(30,107,158,.08);transform:translateY(-2px)}
+.card-image{width:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#fafafa}
+.card-image .acc-car{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto;min-height:0;background:#fafafa;border:none}
+.card-image .acc-car img{box-sizing:border-box;padding:20px;object-fit:contain}
+.card-info{padding:14px;border-top:1px solid rgba(30,107,158,.08);text-align:center}
+.card-model{font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:3px;font-weight:600}
+.card-name{font-size:11px;font-weight:600;color:var(--navy-deep);line-height:1.3;margin-bottom:4px}
+.card-price{font-size:13px;font-weight:700;color:green}
+@media(max-width:1024px){.dw{padding:48px 32px 80px}}
+@media(max-width:768px){.dw{padding:32px 16px 40px;gap:12px;grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body><nav>
@@ -479,73 +492,52 @@ footer{background:var(--navy-deep);padding:38px 52px;display:flex;align-items:ce
 </div>
 
 <div class="dw">
-  <div id="soporte" class="det">
-    <div>
-      <div class="dpbox acc-car">
+  <div class="product-card" id="soporte">
+    <div class="card-image">
+      <div class="acc-car">
           <img src="accesorios/soporte-1.jpg" alt="Soporte para teléfono Vitalice" class="on">
           <img src="accesorios/soporte-2.jpg" alt="Soporte para teléfono Vitalice">
           <img src="accesorios/soporte-3.jpg" alt="Soporte para teléfono Vitalice">
-          <button class="acc-nav acc-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button class="acc-nav acc-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-          <div class="acc-dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
-        </div>
+        <button class="acc-nav acc-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="acc-nav acc-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="acc-dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button><button aria-label="Foto 3"></button></div>
+      </div>
     </div>
-    <div>
-      <div class="dlbl">Accesorios · 01</div>
-      <div class="dn2">Soporte <span class="a">para Teléfono</span></div>
-      <div class="pr">
-        <div class="ppre"><span class="lbl">Precio</span><span class="val"><span class="cur">$</span>39</span></div>
-      </div>
-      <div class="cta">
-        <a href="https://wa.me/584123136090" class="bb"><span>Comprar Ahora</span><span class="ar">→</span></a>
-        <a href="https://wa.me/584123136090" class="bw">WhatsApp</a>
-      </div>
+    <div class="card-info">
+      <div class="card-model">Accesorios · 01</div>
+      <div class="card-name">Soporte para Teléfono</div>
+      <div class="card-price">$39</div>
     </div>
   </div>
-  <div class="dsep"></div>
-  <div id="molde" class="det">
-    <div>
-      <div class="dpbox acc-car">
+  <div class="product-card" id="molde">
+    <div class="card-image">
+      <div class="acc-car">
           <img src="accesorios/molde-1.jpg" alt="Molde Vitalice" class="on">
           <img src="accesorios/molde-2.jpg" alt="Molde Vitalice">
-          <button class="acc-nav acc-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button class="acc-nav acc-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-          <div class="acc-dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button></div>
-        </div>
+        <button class="acc-nav acc-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="acc-nav acc-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="acc-dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button></div>
+      </div>
     </div>
-    <div>
-      <div class="dlbl">Accesorios · 02</div>
-      <div class="dn2">Moldes <span class="a">Vitalice</span></div>
-      <div class="pr">
-        <div class="ppre"><span class="lbl">Precio</span><span class="val"><span class="cur">$</span>18</span></div>
-      </div>
-      <div class="cta">
-        <a href="https://wa.me/584123136090" class="bb"><span>Comprar Ahora</span><span class="ar">→</span></a>
-        <a href="https://wa.me/584123136090" class="bw">WhatsApp</a>
-      </div>
+    <div class="card-info">
+      <div class="card-model">Accesorios · 02</div>
+      <div class="card-name">Moldes Vitalice</div>
+      <div class="card-price">$18</div>
     </div>
   </div>
-  <div class="dsep"></div>
-  <div class="dsep"></div>
-  <div id="filtro" class="det">
-    <div>
-      <div class="dpbox acc-car one">
+  <div class="product-card" id="filtro">
+    <div class="card-image">
+      <div class="acc-car one">
           <img src="accesorios/filtro-1.jpg" alt="Filtro Vitalice" class="on">
-          <button class="acc-nav acc-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button class="acc-nav acc-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-          <div class="acc-dots"><button class="on" aria-label="Foto 1"></button></div>
-        </div>
+        <button class="acc-nav acc-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="acc-nav acc-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <div class="acc-dots"><button class="on" aria-label="Foto 1"></button></div>
+      </div>
     </div>
-    <div>
-      <div class="dlbl">Accesorios · 03</div>
-      <div class="dn2">Filtro <span class="a">Vitalice</span></div>
-      <div class="pr">
-        <div class="ppre"><span class="lbl">Precio</span><span class="val"><span class="cur">$</span>20</span></div>
-      </div>
-      <div class="cta">
-        <a href="https://wa.me/584123136090" class="bb"><span>Comprar Ahora</span><span class="ar">→</span></a>
-        <a href="https://wa.me/584123136090" class="bw">WhatsApp</a>
-      </div>
+    <div class="card-info">
+      <div class="card-model">Accesorios · 03</div>
+      <div class="card-name">Filtro Vitalice</div>
+      <div class="card-price">$20</div>
     </div>
   </div>
 </div>
