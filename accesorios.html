@@ -465,6 +465,29 @@ footer{background:var(--navy-deep);padding:38px 52px;display:flex;align-items:ce
       </div>
     </div>
   </div>
+  <div class="dsep"></div>
+  <div id="molde" class="det">
+    <div>
+      <div class="dpbox acc-car">
+          <img src="accesorios/molde-1.jpg" alt="Molde Vitalice" class="on">
+          <img src="accesorios/molde-2.jpg" alt="Molde Vitalice">
+          <button class="acc-nav acc-prev" aria-label="Anterior">‹</button>
+          <button class="acc-nav acc-next" aria-label="Siguiente">›</button>
+          <div class="acc-dots"><button class="on" aria-label="Foto 1"></button><button aria-label="Foto 2"></button></div>
+        </div>
+    </div>
+    <div>
+      <div class="dlbl">Accesorios · 02</div>
+      <div class="dn2">Moldes <span class="a">Vitalice</span></div>
+      <div class="pr">
+        <div class="ppre"><span class="lbl">Precio</span><span class="val"><span class="cur">$</span>18</span></div>
+      </div>
+      <div class="cta">
+        <a href="https://wa.me/584123136090" class="bb"><span>Comprar Ahora</span><span class="ar">→</span></a>
+        <a href="https://wa.me/584123136090" class="bw">WhatsApp</a>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -481,18 +504,19 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 </script>
 <script>
 (function(){
-  var car=document.querySelector('.acc-car');
-  var imgs=car.querySelectorAll('img');
-  var dots=car.querySelectorAll('.acc-dots button');
-  var i=0;
-  function show(n){
-    i=(n+imgs.length)%imgs.length;
-    imgs.forEach(function(el,k){el.classList.toggle('on',k===i)});
-    dots.forEach(function(el,k){el.classList.toggle('on',k===i)});
-  }
-  car.querySelector('.acc-prev').addEventListener('click',function(){show(i-1)});
-  car.querySelector('.acc-next').addEventListener('click',function(){show(i+1)});
-  dots.forEach(function(el,k){el.addEventListener('click',function(){show(k)})});
+  document.querySelectorAll('.acc-car').forEach(function(car){
+    var imgs=car.querySelectorAll('img');
+    var dots=car.querySelectorAll('.acc-dots button');
+    var i=0;
+    function show(n){
+      i=(n+imgs.length)%imgs.length;
+      imgs.forEach(function(el,k){el.classList.toggle('on',k===i)});
+      dots.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    }
+    car.querySelector('.acc-prev').addEventListener('click',function(){show(i-1)});
+    car.querySelector('.acc-next').addEventListener('click',function(){show(i+1)});
+    dots.forEach(function(el,k){el.addEventListener('click',function(){show(k)})});
+  });
 })();
 </script>
 </body>
